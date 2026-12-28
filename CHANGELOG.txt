@@ -1,0 +1,7 @@
+CILD STUDIO v1.0
+- Replaced the small starter scene with a complete responsive app interface.
+- Added dashboard, visualization practice, dream-sign library and interactive recognition scenarios.
+- Added local dream journal with search, filters, editing, deletion and JSON backup/restore.
+- Added local insights based on user-selected dream-sign tags.
+- Added three procedural WebXR environments and manual VR entry.
+- Added privacy and sleep-comfort safeguards: no accounts, analytics, sleep monitoring, alarms or night-time prompts.
