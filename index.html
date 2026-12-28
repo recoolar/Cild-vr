@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>CILD VR — Dream Recognition Practice</title>
+  <meta name="description" content="A calm, awake-only VR practice space for dream-sign recognition and visualization.">
+  <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #101725; color: #eef4ff; }
+    header { padding: 18px 20px 10px; max-width: 1000px; margin: auto; }
+    h1 { margin: 0 0 5px; font-size: clamp(1.35rem, 3vw, 2rem); }
+    .sub { margin: 0; color: #b7c5dc; line-height: 1.45; }
+    .notice { max-width: 1000px; margin: 10px auto 16px; padding: 12px 16px; border: 1px solid #53627a; border-radius: 12px; background: #1a2639; color: #dce8f8; line-height: 1.45; }
+    .notice strong { color: #fff; }
+    #scene-wrap { width: min(100%, 1000px); margin: 0 auto 28px; padding: 0 12px; }
+    a-scene { width: 100%; height: min(68vh, 620px); min-height: 390px; border-radius: 16px; overflow: hidden; background: #a9c5e8; }
+    .help { max-width: 1000px; margin: 0 auto; padding: 0 20px 28px; color: #b7c5dc; font-size: .94rem; line-height: 1.55; }
+    .help strong { color: #fff; }
+    .pill { display: inline-block; border: 1px solid #6983a9; border-radius: 99px; padding: 3px 9px; margin-right: 5px; font-size: .8rem; color: #d9e8ff; }
+    @media (max-width: 600px) { a-scene { min-height: 360px; height: 58vh; } header { padding-top: 14px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CILD VR</h1>
+    <p class="sub">Een rustige VR-oefenruimte voor droomherkenning en visualisatie.</p>
+  </header>
+  <div class="notice"><strong>Gebruik dit terwijl je wakker bent.</strong> Deze prototype-app meet je slaap niet, wekt je niet, probeert geen slaapverlamming op te wekken en garandeert geen lucide dromen. Neem de headset af als je je ongemakkelijk voelt.</div>
+
+  <div id="scene-wrap">
+    <a-scene embedded vr-mode-ui="enabled: true" renderer="antialias: true; colorManagement: true" background="color: #b8d2ef">
+      <a-assets>
+        <a-mixin id="btnBase" geometry="primitive: plane; width: 1.55; height: 0.34" material="color: #234064; shader: flat" class="clickable"></a-mixin>
+      </a-assets>
+
+      <!-- Calm classroom environment -->
+      <a-sky color="#c6ddf5"></a-sky>
+      <a-plane rotation="-90 0 0" width="40" height="40" color="#b7a993" position="0 0 0"></a-plane>
+      <a-plane position="0 2.7 -7" width="14" height="5.4" color="#e7e5df"></a-plane>
+      <a-plane position="-7 2.7 0" rotation="0 90 0" width="14" height="5.4" color="#dedbd4"></a-plane>
+      <a-plane position="7 2.7 0" rotation="0 -90 0" width="14" height="5.4" color="#dedbd4"></a-plane>
+      <a-plane position="0 5.4 0" rotation="90 0 0" width="14" height="14" color="#f2f1eb"></a-plane>
+
+      <!-- Large windows -->
+      <a-plane position="-2.7 2.65 -6.94" width="3.0" height="2.35" color="#8db9df"></a-plane>
+      <a-plane position="1.3 2.65 -6.94" width="3.0" height="2.35" color="#8db9df"></a-plane>
+      <a-box position="-2.7 2.65 -6.88" width="0.07" height="2.45" depth="0.08" color="#f5f2e9"></a-box>
+      <a-box position="-2.7 2.65 -6.88" width="3.08" height="0.07" depth="0.08" color="#f5f2e9"></a-box>
+      <a-box position="1.3 2.65 -6.88" width="0.07" height="2.45" depth="0.08" color="#f5f2e9"></a-box>
+      <a-box position="1.3 2.65 -6.88" width="3.08" height="0.07" depth="0.08" color="#f5f2e9"></a-box>
+      <a-plane position="-2.7 2.65 -6.82" width="2.85" height="2.2" color="#9bc7e9" material="shader: flat; opacity: 0.8"></a-plane>
+      <a-plane position="1.3 2.65 -6.82" width="2.85" height="2.2" color="#9bc7e9" material="shader: flat; opacity: 0.8"></a-plane>
+
+      <!-- Desks and chairs -->
+      <a-entity id="classroom-furniture">
+        <a-box position="-3.4 0.78 -3.1" width="1.45" height="0.12" depth="0.85" color="#a8794f"></a-box>
+        <a-box position="-3.4 0.38 -3.1" width="0.09" height="0.7" depth="0.09" color="#61534b"></a-box>
+        <a-box position="-2.82 0.38 -3.1" width="0.09" height="0.7" depth="0.09" color="#61534b"></a-box>
+        <a-box position="-3.4 0.38 -2.45" width="0.09" height="0.7" depth="0.09" color="#61534b"></a-box>
+        <a-box position="-2.82 0.38 -2.45" width="0.09" height="0.7" depth="0.09" color="#61534b"></a-box>
+        <a-box position="0 0.78 -3.7" width="1.45" height="0.12" depth="0.85" color="#a8794f"></a-box>
+        <a-box position="0 0.38 -3.7" width="0.09" height="0.7" depth="0.09" color="#61534b"></a-box>
+        <a-box position="0.58 0.38 -3.7" width="0.09" height="0.7" depth="0.09" color="#61534b"></a-box>
+        <a-box position="0 0.38 -3.05" width="0.09" height="0.7" depth="0.09" color="#61534b"></a-box>
+        <a-box position="0.58 0.38 -3.05" width="0.09" height="0.7" depth="0.09" color="#61534b"></a-box>
+        <a-box position="3.3 0.78 -3.1" width="1.45" height="0.12" depth="0.85" color="#a8794f"></a-box>
+        <a-box position="3.3 0.38 -3.1" width="0.09" height="0.7" depth="0.09" color="#61534b"></a-box>
+        <a-box position="3.88 0.38 -3.1" width="0.09" height="0.7" depth="0.09" color="#61534b"></a-box>
+        <a-box position="3.3 0.38 -2.45" width="0.09" height="0.7" depth="0.09" color="#61534b"></a-box>
+        <a-box position="3.88 0.38 -2.45" width="0.09" height="0.7" depth="0.09" color="#61534b"></a-box>
+      </a-entity>
+
+      <!-- A calm, slowly moving visual cue (not flashing) -->
+      <a-entity id="dream-cue" position="0 2.0 -4.8" animation="property: rotation; to: 0 360 0; dur: 9000; loop: true; easing: linear">
+        <a-torus color="#f3c969" radius="0.42" radius-tubular="0.035" rotation="90 0 0"></a-torus>
+        <a-sphere color="#f3c969" radius="0.18" position="0 0 0.02"></a-sphere>
+        <a-text value="ONVERWACHTE KLOK" align="center" color="#20344d" width="4" position="0 -0.75 0.05"></a-text>
+      </a-entity>
+
+      <!-- Small animated figure-like marker to make the scene feel alive -->
+      <a-entity id="moving-marker" position="-1.6 0.95 -4.25" animation="property: position; to: 1.4 0.95 -4.25; dur: 7000; dir: alternate; loop: true; easing: easeInOutSine">
+        <a-sphere radius="0.18" color="#527caa" position="0 0.3 0"></a-sphere>
+        <a-cylinder radius="0.13" height="0.55" color="#527caa" position="0 -0.08 0"></a-cylinder>
+      </a-entity>
+
+      <!-- Fantasy destination, initially hidden -->
+      <a-entity id="fantasy-world" visible="false">
+        <a-sky color="#829acb"></a-sky>
+        <a-plane rotation="-90 0 0" width="100" height="100" color="#668a83" position="0 -0.02 0"></a-plane>
+        <a-sphere position="-4 3 -8" radius="2.1" color="#e8c9a2"></a-sphere>
+        <a-sphere position="4 4 -11" radius="2.7" color="#a9bde0"></a-sphere>
+        <a-sphere position="0 6 -17" radius="3.4" color="#d5b9e8"></a-sphere>
+        <a-torus position="0 2 -7" radius="1.2" radius-tubular="0.08" color="#f5df9d" rotation="90 0 0"></a-torus>
+        <a-text value="EEN NIEUWE WERELD" align="center" color="#ffffff" width="8" position="0 4 -5"></a-text>
+      </a-entity>
+
+      <!-- In-world practice panel -->
+      <a-entity id="panel" position="0 1.65 -2.45">
+        <a-plane width="2.8" height="1.72" color="#14263c" material="shader: flat; opacity: 0.94"></a-plane>
+        <a-text id="panel-title" value="Welkom bij CILD VR" align="center" color="#ffffff" width="3.2" position="0 0.58 0.02"></a-text>
+        <a-text id="panel-copy" value="Oefen droomherkenning terwijl je wakker bent.\nKijk rustig rond in het klaslokaal." align="center" color="#dce8f8" width="2.55" position="0 0.12 0.02"></a-text>
+        <a-plane id="panel-primary" class="clickable" position="0 -0.48 0.04" width="1.65" height="0.32" color="#3277ad"></a-plane>
+        <a-text id="panel-primary-text" value="START OEFENING" align="center" color="#ffffff" width="2.6" position="0 -0.48 0.06"></a-text>
+        <a-plane id="panel-secondary" class="clickable" visible="false" position="0 -0.88 0.04" width="1.65" height="0.28" color="#43566f"></a-plane>
+        <a-text id="panel-secondary-text" value="TERUG NAAR KLAS" align="center" color="#ffffff" width="2.3" position="0 -0.88 0.06" visible="false"></a-text>
+      </a-entity>
+
+      <!-- Camera and input -->
+      <a-entity id="rig" position="0 0 0">
+        <a-camera position="0 1.65 0" look-controls="pointerLockEnabled: false">
+          <a-entity cursor="rayOrigin: mouse; fuse: false" raycaster="objects: .clickable; far: 8" material="color: #ffffff; shader: flat" geometry="primitive: ring; radiusInner: 0.008; radiusOuter: 0.014" position="0 0 -1"></a-entity>
+        </a-camera>
+        <a-entity laser-controls="hand: right" raycaster="objects: .clickable; far: 8" line="color: #b7e3ff; opacity: 0.8"></a-entity>
+      </a-entity>
+      <a-entity light="type: ambient; intensity: 0.8"></a-entity>
+      <a-entity light="type: directional; intensity: 0.55" position="-1 5 3"></a-entity>
+    </a-scene>
+  </div>
+  <div class="help">
+    <p><span class="pill">Awake-only</span><span class="pill">No alarms</span><span class="pill">No sleep monitoring</span></p>
+    <p><strong>Bediening:</strong> kijk naar een knop en gebruik de muis op een computer, of richt je Quest-controller op de knop en druk op de trigger. Kies in de headset <strong>Enter VR</strong>.</p>
+    <p><strong>Let op:</strong> dit is een eerste prototype. Het oefent aandacht en droomherkenning; het kan geen lucide droom garanderen. Gebruik korte sessies en neem pauze als je je ongemakkelijk voelt.</p>
+  </div>
+
+<script>
+(function () {
+  const scene = document.querySelector('a-scene');
+  const title = document.querySelector('#panel-title');
+  const copy = document.querySelector('#panel-copy');
+  const primary = document.querySelector('#panel-primary');
+  const primaryText = document.querySelector('#panel-primary-text');
+  const secondary = document.querySelector('#panel-secondary');
+  const secondaryText = document.querySelector('#panel-secondary-text');
+  const fantasy = document.querySelector('#fantasy-world');
+  const classroom = document.querySelector('#classroom-furniture');
+  const dreamCue = document.querySelector('#dream-cue');
+  const marker = document.querySelector('#moving-marker');
+  let phase = 'intro';
+
+  function setButton(label, action) {
+    primaryText.setAttribute('value', label);
+    primary.setAttribute('visible', 'true');
+    primary.onclick = action;
+  }
+  function showSecondary(label, action) {
+    secondary.setAttribute('visible', 'true');
+    secondaryText.setAttribute('visible', 'true');
+    secondaryText.setAttribute('value', label);
+    secondary.onclick = action;
+  }
+  function hideSecondary() {
+    secondary.setAttribute('visible', 'false');
+    secondaryText.setAttribute('visible', 'false');
+  }
+  function intro() {
+    phase = 'intro';
+    fantasy.setAttribute('visible', 'false');
+    classroom.setAttribute('visible', 'true');
+    dreamCue.setAttribute('visible', 'true');
+    marker.setAttribute('visible', 'true');
+    title.setAttribute('value', 'Welkom bij CILD VR');
+    copy.setAttribute('value', 'Oefen droomherkenning terwijl je wakker bent.\nKijk rustig rond in het klaslokaal.');
+    hideSecondary();
+    setButton('START OEFENING', observe);
+  }
+  function observe() {
+    phase = 'observe';
+    title.setAttribute('value', 'Stap 1 — Kijk rond');
+    copy.setAttribute('value', 'Bekijk de tafels, ramen en de bewegende figuur.\nNeem rustig de tijd.');
+    setButton('IK BEN KLAAR', notice);
+    hideSecondary();
+  }
+  function notice() {
+    phase = 'notice';
+    title.setAttribute('value', 'Stap 2 — Merk iets op');
+    copy.setAttribute('value', 'Zie je de klok die los in de ruimte hangt?\nStel jezelf rustig de vraag: klopt dit?');
+    setButton('IK HEB IETS OPGEMERKT', remember);
+    hideSecondary();
+  }
+  function remember() {
+    phase = 'remember';
+    title.setAttribute('value', 'Stap 3 — Oefen herkenning');
+    copy.setAttribute('value', 'Stel je voor dat je in een droom bent.\nDenk: “Zou ik kunnen dromen?”');
+    setButton('VOLGENDE STAP', goal);
+    hideSecondary();
+  }
+  function goal() {
+    phase = 'goal';
+    title.setAttribute('value', 'Stap 4 — Kies een verkenning');
+    copy.setAttribute('value', 'Je kunt rustig een andere omgeving bekijken.\nDit is verbeeldingsoefening, geen droominductie.');
+    setButton('BEKIJK FANTASIEWERELD', enterFantasy);
+    showSecondary('TERUG NAAR KLAS', intro);
+  }
+  function enterFantasy() {
+    phase = 'fantasy';
+    fantasy.setAttribute('visible', 'true');
+    classroom.setAttribute('visible', 'false');
+    dreamCue.setAttribute('visible', 'false');
+    marker.setAttribute('visible', 'false');
+    title.setAttribute('value', 'Fantasiereis');
+    copy.setAttribute('value', 'Kijk rustig om je heen.\nJe kunt op elk moment teruggaan.');
+    setButton('TERUG NAAR KLAS', intro);
+    hideSecondary();
+  }
+
+  primary.addEventListener('click', () => { if (typeof primary.onclick === 'function') primary.onclick(); });
+  secondary.addEventListener('click', () => { if (typeof secondary.onclick === 'function') secondary.onclick(); });
+  scene.addEventListener('loaded', intro);
+  if (scene.hasLoaded) intro();
+})();
+</script>
+</body>
+</html>
